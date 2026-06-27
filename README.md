@@ -193,10 +193,12 @@ Open MySQL Workbench and connect to your local MySQL server. Open and execute th
 
 **Step 3 — Configure the database connection**
 
-Open `DLL/Database/Database_Helper.cs` and update the connection string if your MySQL instance uses a different port, username, or password:
+Open `App.config` in the project root and update the `VisaVaultDB` connection string with your local MySQL credentials:
 
-```csharp
-private string connString = "Server=localhost;Port=3306;Database=visa_vault;Uid=root;Pwd=YourPassword";
+```xml
+<connectionStrings>
+  <add name="VisaVaultDB" connectionString="Server=localhost;Port=3306;Database=visavault;Uid=root;Pwd=YOUR_PASSWORD_HERE" providerName="MySql.Data.MySqlClient" />
+</connectionStrings>
 ```
 
 **Step 4 — Restore NuGet packages**

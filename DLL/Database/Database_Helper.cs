@@ -1,6 +1,7 @@
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -11,7 +12,9 @@ namespace visavault_g43
 {
     internal class Database
     {
-        private string connString = "Server=localhost;Port=3306;Database=visa_vault;Uid=root;Pwd=";
+        // Connection string is read from App.config (connectionStrings section).
+        // Update the "VisaVaultDB" entry in App.config with your local MySQL credentials.
+        private string connString = ConfigurationManager.ConnectionStrings["VisaVaultDB"].ConnectionString;
         public MySqlConnection GetConnection()
         {
             return new MySqlConnection(connString);
